@@ -1,17 +1,22 @@
-//
-//  SpendWiseApp.swift
-//  SpendWise
-//
-//  Created by Luis Enrique Rodriguez Corea on 2026-12-02.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
 struct SpendWiseApp: App {
+    var sharedModelContainer: ModelContainer = {
+        let schema = Schema([Expense.self, Category.self])
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        do {
+            return try ModelContainer(for: schema, configurations: [configuration])
+        } catch {
+            fatalError("Could not create SwiftData container: \(error)")
+        }
+    }()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(sharedModelContainer)
     }
 }
